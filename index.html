@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Puzzle Master</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<!-- MAIN MENU -->
+<div id="mainMenu">
+    <h1>Puzzle Master</h1>
+    <button onclick="startGame()">Play</button>
+    <button onclick="openSettings()">Settings</button>
+    <button onclick="quitGame()">Quit</button>
+</div>
+
+<!-- SETTINGS MENU -->
+<div id="settingsMenu" style="display:none;">
+    <h2>Settings</h2>
+
+    <div>
+        <label>
+            <input type="checkbox" id="musicToggle">
+            Enable Music
+        </label>
+    </div>
+
+    <div style="margin-top: 15px;">
+        <label for="musicVolume">Music Volume:</label>
+        <input type="range" id="musicVolume" min="0" max="100" step="5">
+        <span id="volumeLabel"></span>
+    </div>
+
+    
+    <div style="margin-top: 15px;">
+        <label for="languageSelect">Language:</label>
+        <select id="languageSelect" onchange="switchLanguage(this.value)">
+            <option value="en">English</option>
+            <option value="pt">Português</option>
+        </select>
+    </div>
+    <button style="margin-top:20px;" onclick="backToMenu()">Back</button>
+    
+</div>
+
+<!-- CATEGORY MENU -->
+<div id="categoryMenu" style="display:none;">
+    <h2>Categories</h2>
+</div>
+
+<!-- PUZZLE MENU -->
+<div id="puzzleMenu" style="display:none;">
+    <h2>Puzzles</h2>
+</div>
+
+<!-- QUESTION SCREEN -->
+<div id="questionArea" style="display:none;">
+    <h2 id="questionTitle">Puzzle Question</h2>
+    <p id="questionText"></p>
+    <input id="answerInput" type="text" placeholder="Type your answer here">
+    <br><br>
+    <button onclick="submitAnswer()">Submit Answer</button>
+    <button onclick="cancelQuestion()">Cancel</button>
+</div>
+
+<script src="renderer.js"></script>
+</body>
+</html>
